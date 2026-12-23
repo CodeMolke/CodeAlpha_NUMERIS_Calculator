@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="NUMERIS — an original, offline-first precision calculator with scientific tools, history and keyboard support.">
+  <title>NUMERIS — Precision Calculator</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="intro" id="intro">
+    <canvas id="intro-canvas" aria-hidden="true"></canvas>
+    <div class="intro-content">
+      <div class="intro-mark"><span></span><span></span><span></span></div>
+      <div class="intro-word">NUMERIS<span>.</span></div>
+      <div class="intro-sub">PRECISION IN EVERY NUMBER</div>
+      <div class="intro-line"><i></i></div>
+    </div>
+    <button id="skip-intro" class="skip-intro" type="button">Skip intro <span>↗</span></button>
+  </div>
+  <div class="app-shell" inert>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Numeris home"><span class="brand-mark"><i></i><i></i><i></i></span><span>NUMERIS<span class="brand-period">.</span><small>PRECISION CALCULATOR</small></span></a>
+      <div class="top-actions">
+        <span class="offline"><i></i> Works offline</span>
+        <button class="icon-btn" id="theme-btn" type="button" title="Switch theme" aria-label="Switch theme">☼</button>
+        <button class="icon-btn" id="help-btn" type="button" title="Keyboard shortcuts" aria-label="Keyboard shortcuts">?</button>
+      </div>
+    </header>
+    <main>
+      <section class="page-heading">
+        <div><p class="eyebrow"><span></span> DIGITAL WORKSPACE</p><h1>Calculate with <em>clarity.</em></h1><p class="subtitle">Everything you need, from simple sums to scientific expressions.</p></div>
+        <div class="mode-switch" role="group" aria-label="Calculator mode">
+          <button id="standard-mode" class="mode active" aria-pressed="true" type="button"><span class="mode-icon">▦</span> Standard</button>
+          <button id="scientific-mode" class="mode" aria-pressed="false" type="button"><span class="mode-icon">ƒ</span> Scientific</button>
+        </div>
+      </section>
+      <div class="workspace">
+        <section class="panel calculator" aria-label="Calculator">
+          <div class="panel-head calculator-head"><div><span class="panel-dot"></span><h2>Calculator</h2></div><span class="mode-tag" id="mode-tag">STANDARD</span></div>
+          <div class="display" id="display">
+            <div class="display-top"><span id="expression-label">EXPRESSION</span><button class="text-btn copy-btn" id="copy-result" type="button" aria-label="Copy result" title="Copy result">▢ <span>Copy</span></button></div>
+            <div class="expression" id="expression" aria-label="Current expression">0</div>
+            <div class="result-line"><span id="result-prefix">=</span><output id="result" aria-live="polite" aria-atomic="true">0</output></div>
+            <div class="display-bottom"><span id="result-state"><span class="tiny-dot"></span> Ready to calculate</span><span id="angle-label">DEG</span></div>
+          </div>
+          <div class="memory-strip" aria-label="Memory controls">
+            <button type="button" data-memory="clear" title="Clear memory">MC</button>
+            <button type="button" data-memory="recall" title="Recall memory">MR</button>
+            <button type="button" data-memory="add" title="Add result to memory">M+</button>
+            <button type="button" data-memory="subtract" title="Subtract result from memory">M−</button>
+            <button type="button" data-memory="store" title="Store result in memory">MS</button>
+            <span class="memory-value" id="memory-value">M: 0</span>
+          </div>
+          <div class="scientific-grid" id="scientific-grid" hidden>
+            <button class="key sci angle" data-action="angle" type="button" id="angle-btn" aria-label="Toggle degrees and radians">DEG</button>
+            <button class="key sci" data-insert="(" type="button" aria-label="Open parenthesis">(</button>
+            <button class="key sci" data-insert=")" type="button" aria-label="Close parenthesis">)</button>
+            <button class="key sci" data-insert="π" type="button" aria-label="Pi">π</button>
+            <button class="key sci" data-insert="e" type="button" aria-label="Euler's number">e</button>
+            <button class="key sci" data-insert="sin(" type="button">sin</button>
+            <button class="key sci" data-insert="cos(" type="button">cos</button>
+            <button class="key sci" data-insert="tan(" type="button">tan</button>
+            <button class="key sci" data-insert="log(" type="button">log</button>
+            <button class="key sci" data-insert="ln(" type="button">ln</button>
+            <button class="key sci" data-action="square" type="button" aria-label="Square">x²</button>
+            <button class="key sci" data-insert="^" type="button" aria-label="Exponent">xʸ</button>
+            <button class="key sci" data-insert="sqrt(" type="button" aria-label="Square root">√x</button>
+            <button class="key sci" data-insert="abs(" type="button" aria-label="Absolute value">|x|</button>
+            <button class="key sci" data-insert="!" type="button" aria-label="Factorial">x!</button>
+          </div>
+          <div class="keypad" aria-label="Arithmetic keypad">
+            <button class="key key-clear" data-action="clear" type="button" aria-label="All clear">AC</button>
+            <button class="key key-util" data-action="delete" type="button" aria-label="Delete last character">⌫</button>
+            <button class="key key-util" data-insert="%" type="button" aria-label="Percent">%</button>
+            <button class="key operator" data-insert="÷" type="button" aria-label="Divide">÷</button>
+            <button class="key" data-insert="7" type="button">7</button>
+            <button class="key" data-insert="8" type="button">8</button>
+            <button class="key" data-insert="9" type="button">9</button>
+            <button class="key operator" data-insert="×" type="button" aria-label="Multiply">×</button>
+            <button class="key" data-insert="4" type="button">4</button>
+            <button class="key" data-insert="5" type="button">5</button>
+            <button class="key" data-insert="6" type="button">6</button>
+            <button class="key operator" data-insert="−" type="button" aria-label="Subtract">−</button>
+            <button class="key" data-insert="1" type="button">1</button>
+            <button class="key" data-insert="2" type="button">2</button>
+            <button class="key" data-insert="3" type="button">3</button>
+            <button class="key operator" data-insert="+" type="button" aria-label="Add">+</button>
+            <button class="key key-util" data-action="sign" type="button" aria-label="Change sign">±</button>
+            <button class="key" data-insert="0" type="button">0</button>
+            <button class="key" data-insert="." type="button" aria-label="Decimal point">.</button>
+            <button class="key equals" data-action="equals" type="button" aria-label="Equals">=</button>
+          </div>
+          <div class="calculator-footer"><span><kbd>↵</kbd> Enter to calculate</span><span><kbd>Esc</kbd> Clear</span><span class="footer-desktop"><kbd>⌫</kbd> Delete</span></div>
+        </section>
+        <aside class="side">
+          <section class="panel history-panel" aria-label="Calculation history">
+            <div class="panel-head"><div><span class="history-icon">↶</span><h2>History</h2><span class="count" id="history-count">0</span></div><button class="text-btn" id="clear-history" type="button">Clear all</button></div>
+            <label class="search"><span>⌕</span><input id="history-search" type="search" placeholder="Search calculations" aria-label="Search calculations"></label>
+            <div id="history-list" class="history-list"></div>
+            <div class="history-footer"><span><i></i> Stored on this device</span><button class="text-btn" id="export-history" type="button">Export ↗</button></div>
+          </section>
+          <section class="panel memory-panel">
+            <div class="panel-head"><div><span class="memory-icon">M</span><h2>Memory</h2></div><button type="button" class="text-btn" data-memory="clear">Reset</button></div>
+            <p class="memory-caption">Stored value</p>
+            <div class="memory-number" id="memory-number">0</div>
+            <button type="button" class="memory-recall" data-memory="recall">Recall value <span>↗</span></button>
+          </section>
+        </aside>
+      </div>
+      <footer class="site-footer"><span>NUMERIS <span class="brand-period">✳</span> <span class="muted">Built with HTML, CSS &amp; JavaScript.</span></span><span>Crafted by <strong>Shubham Molke</strong></span></footer>
+    </main>
+  </div>
+  <dialog id="help-dialog">
+    <div class="dialog-header"><div><p class="eyebrow">QUICK REFERENCE</p><h2>Keyboard shortcuts</h2></div><button class="icon-btn" id="close-help" type="button" aria-label="Close help">×</button></div>
+    <div class="shortcut-list">
+      <div><span>Numbers &amp; decimals</span><span><kbd>0–9</kbd> <kbd>.</kbd></span></div>
+      <div><span>Arithmetic</span><span><kbd>+</kbd> <kbd>−</kbd> <kbd>*</kbd> <kbd>/</kbd></span></div>
+      <div><span>Evaluate</span><kbd>Enter / =</kbd></div>
+      <div><span>Clear expression</span><kbd>Esc</kbd></div>
+      <div><span>Delete character</span><kbd>Backspace</kbd></div>
+      <div><span>Grouping, exponent, percent</span><span><kbd>( )</kbd> <kbd>^</kbd> <kbd>%</kbd></span></div>
+      <div><span>Toggle calculator mode</span><kbd>Alt + S</kbd></div>
+    </div>
+    <p class="help-note">Percent means “divide by 100”. Parentheses and standard order of operations are supported. Results use JavaScript floating-point arithmetic.</p>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
